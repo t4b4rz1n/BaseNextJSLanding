@@ -13,7 +13,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       attribute="data-theme"
       defaultTheme="light"
       enableSystem={true}
-      themes={["light", "dark"]}
+      themes={["light", "dark", "cyberpunk", "forest", "night"]}
     >
       {children}
     </NextThemesProvider>

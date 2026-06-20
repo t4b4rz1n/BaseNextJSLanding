@@ -45,17 +45,50 @@ src/
 
 ## Customization
 
-**Colors:** Edit `src/app/globals.css` (--color-light-_ / --color-dark-_)
+**Colors & Styling:** Customize Tailwind CSS variables in `src/app/globals.css` (look for `--color-light-*` and `--color-dark-*`).
 
-**RTL:** Change `dir="ltr"` to `dir="rtl"` and `lang="en"` to `lang="fa"` in layout.tsx
+**RTL Support:** To toggle RTL mode, change `dir="ltr"` to `dir="rtl"` and `lang="en"` to `lang="fa"` inside `src/app/layout.tsx`.
 
-**API:** Set `NEXT_PUBLIC_API_URL` in .env.local
+**Theme Switching:** Fully supports 5 pre-configured DaisyUI themes: `light`, `dark`, `cyberpunk`, `forest`, and `night`.
+
+---
+
+## Environment Variables
+
+Copy `.env.example` to create a `.env.local` file:
+```bash
+cp .env.example .env.local
+```
+
+Configurable variables:
+- `NEXT_PUBLIC_API_URL` - Base backend API URL (default: `http://localhost:8000`)
+- `NEXT_PUBLIC_API_TIMEOUT` - Timeout in milliseconds for Axios calls (default: `30000`)
+
+---
 
 ## Scripts
 
 ```bash
-npm run dev      # Development
-npm run build    # Production build
-npm run start    # Production server
-npm run lint     # ESLint
+npm run dev      # Run local development server
+npm run build    # Compile production standalone build
+npm run start    # Start the production build server locally
+npm run lint     # Run ESLint validation
 ```
+
+---
+
+## Docker Deployment
+
+The template includes a highly optimized multi-stage `Dockerfile` leveraging Next.js standalone output to keep the final container size around ~100MB.
+
+### 1. Build the Docker Image
+```bash
+docker build -t base-landing-nextjs .
+```
+
+### 2. Run the Container
+```bash
+docker run -p 3000:3000 base-landing-nextjs
+```
+The application will be accessible at `http://localhost:3000`.
+

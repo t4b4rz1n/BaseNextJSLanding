@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { AxiosError } from "axios";
 import { api } from "@/lib/api/client";
 
@@ -22,6 +22,11 @@ export function useApi<T>(options?: UseApiOptions) {
     error: null,
   });
 
+  const optionsRef = useRef(options);
+  useEffect(() => {
+    optionsRef.current = options;
+  }, [options]);
+
   const execute = useCallback(
     async (
       apiCall: () => Promise<T>
@@ -31,7 +36,7 @@ export function useApi<T>(options?: UseApiOptions) {
       try {
         const data = await apiCall();
         setState({ data, loading: false, error: null });
-        options?.onSuccess?.(data);
+        optionsRef.current?.onSuccess?.(data);
         return { success: true, data };
       } catch (err) {
         const error =
@@ -40,11 +45,11 @@ export function useApi<T>(options?: UseApiOptions) {
             : "An unexpected error occurred";
 
         setState((prev) => ({ ...prev, loading: false, error }));
-        options?.onError?.(error);
+        optionsRef.current?.onError?.(error);
         return { success: false, error };
       }
     },
-    [options]
+    []
   );
 
   const reset = useCallback(() => {
